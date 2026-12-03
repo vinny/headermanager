@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ESLint configuration and Stylelint coverage for ACP CSS and JS files.
 
 ### Changed
+- Delegated ACP mode handling from `acp/main_module.php` to an injected `controller/acp_controller.php` service using `\phpbb\language\language`.
 - Reduced vertical spacing between the site logo, site name, and site description when **Center header elements** is enabled.
 - Added SQL query caching (`3600s` TTL) to front-end header banner lookups with automatic cache invalidation on ACP upload, delete, and forum assignment actions.
 - Optimized ACP forum banner assignment saves using batch `sql_multi_insert()` and `sql_in_set()` queries.
