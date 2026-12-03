@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - ACP **Search box position** setting (`Default`, `Left`, `Center`, `Right`) under Alignment settings with modular alignment stylesheets.
+- Translations for Brazilian Portuguese (`pt_br`), Spanish (`es`), and French (`fr`).
 - phpBB Customisation Database `version-check` metadata in `composer.json`.
 - External ACP stylesheet (`adm/style/acp_headermanager.css`) and script (`adm/style/acp_headermanager.js`) loaded via `{% INCLUDECSS %}` and `{% INCLUDEJS %}`.
 - Automated GitHub Release workflow (`.github/workflows/release.yml`) and `.gitattributes` to exclude development files from release archives.
