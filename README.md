@@ -28,6 +28,12 @@ Header & Logo Manager is a phpBB 3.3 extension that customises the board headerb
 2. Look for **Header & Logo Manager** under Enabled Extensions and click **Disable**.
 3. To permanently remove stored images and database tables, click **Delete data**.
 
+## Support
+
+If you find this extension useful, you can support its development on Ko-fi:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3J51IS0BE)
+
 ## License
 
 [![License](https://img.shields.io/badge/License-GPL%20v2-green.svg)](license.txt)
