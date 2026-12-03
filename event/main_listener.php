@@ -56,7 +56,7 @@ class main_listener implements EventSubscriberInterface
 		{
 			$this->forum_id = (int) $event['post_data']['forum_id'];
 		}
-		elseif (!empty($event['forum_id']))
+		else if (!empty($event['forum_id']))
 		{
 			$this->forum_id = (int) $event['forum_id'];
 		}

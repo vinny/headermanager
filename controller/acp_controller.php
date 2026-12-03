@@ -335,7 +335,7 @@ class acp_controller
 
 				$this->config->set('vinny_headermanager_custom_logo_img', $new_logo_filename);
 			}
-			elseif (!in_array($upload_result['error'], ['NO_FILE', 'NOT_UPLOADED', 'IMAGE_FILE_NOT_UPLOADED'], true))
+			else if (!in_array($upload_result['error'], ['NO_FILE', 'NOT_UPLOADED', 'IMAGE_FILE_NOT_UPLOADED'], true))
 			{
 				$error_msg = $this->language->is_set($upload_result['error']) ? $this->language->lang($upload_result['error']) : $upload_result['error'];
 				trigger_error($error_msg . adm_back_link($this->u_action), E_USER_WARNING);
@@ -576,7 +576,7 @@ class acp_controller
 						];
 					}
 				}
-				elseif (isset($existing_forums[$forum_id]))
+				else if (isset($existing_forums[$forum_id]))
 				{
 					$delete_ids[] = $forum_id;
 				}
