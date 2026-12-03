@@ -156,6 +156,35 @@ class acp_controller
 	}
 
 	/**
+	* Safely remove an uploaded file from images/headermanager/.
+	*
+	* @param string $filename
+	* @return void
+	*/
+	protected function remove_file($filename)
+	{
+		if (empty($filename))
+		{
+			return;
+		}
+
+		$file_path = $this->phpbb_root_path . 'images/headermanager/' . $filename;
+		if (!$this->filesystem->exists($file_path))
+		{
+			return;
+		}
+
+		try
+		{
+			$this->filesystem->remove($file_path);
+		}
+		catch (\phpbb\filesystem\exception\filesystem_exception $e)
+		{
+			// Leave file in place so ACP lifecycle operations still succeed.
+		}
+	}
+
+	/**
 	* Encode a banner title with utf8_encode_ucr() while guaranteeing it fits within $max_length
 	* without splitting HTML entities or multibyte characters.
 	*
@@ -226,8 +255,8 @@ class acp_controller
 			}
 
 			$this->config->set('vinny_headermanager_enable', $this->request->variable('enable', 0));
-			$this->config->set('vinny_headermanager_height', $this->request->variable('height', 140));
-			$this->config->set('vinny_headermanager_border_radius', $this->request->variable('border_radius', 0));
+			$this->config->set('vinny_headermanager_height', max(0, $this->request->variable('height', 140)));
+			$this->config->set('vinny_headermanager_border_radius', max(0, $this->request->variable('border_radius', 0)));
 			$this->config->set('vinny_headermanager_clickable', $this->request->variable('clickable', 0));
 			$this->config->set('vinny_headermanager_show_logo', $this->request->variable('show_logo', 0));
 			$this->config->set('vinny_headermanager_show_sitename', $this->request->variable('show_sitename', 0));
@@ -285,11 +314,7 @@ class acp_controller
 					$filename_logo = (string) $this->config['vinny_headermanager_custom_logo_img'];
 					if ($filename_logo)
 					{
-						$file_path = $this->phpbb_root_path . 'images/headermanager/' . $filename_logo;
-						if ($this->filesystem->exists($file_path))
-						{
-							$this->filesystem->remove($file_path);
-						}
+						$this->remove_file($filename_logo);
 						$this->config->set('vinny_headermanager_custom_logo_img', '');
 					}
 
@@ -314,8 +339,8 @@ class acp_controller
 
 			$this->config->set('vinny_headermanager_enable_custom_logo', $this->request->variable('enable_custom_logo', 0));
 			$this->config->set('vinny_headermanager_responsive_logo', $this->request->variable('responsive_logo', 0));
-			$this->config->set('vinny_headermanager_custom_logo_width', $this->request->variable('custom_logo_width', 0));
-			$this->config->set('vinny_headermanager_custom_logo_height', $this->request->variable('custom_logo_height', 0));
+			$this->config->set('vinny_headermanager_custom_logo_width', max(0, $this->request->variable('custom_logo_width', 0)));
+			$this->config->set('vinny_headermanager_custom_logo_height', max(0, $this->request->variable('custom_logo_height', 0)));
 
 			// Handle custom logo upload using phpbb/ads model
 			$upload_result = $this->upload_image('custom_logo_file', 'images/headermanager', 'logo_');
@@ -326,11 +351,7 @@ class acp_controller
 
 				if (!empty($old_logo) && $old_logo !== $new_logo_filename)
 				{
-					$old_path = $this->phpbb_root_path . 'images/headermanager/' . $old_logo;
-					if ($this->filesystem->exists($old_path))
-					{
-						$this->filesystem->remove($old_path);
-					}
+					$this->remove_file($old_logo);
 				}
 
 				$this->config->set('vinny_headermanager_custom_logo_img', $new_logo_filename);
@@ -390,16 +411,12 @@ class acp_controller
 
 					if ($filename)
 					{
-						$file_path = $this->phpbb_root_path . 'images/headermanager/' . $filename;
-						if ($this->filesystem->exists($file_path))
-						{
-							$this->filesystem->remove($file_path);
-						}
+						$this->remove_file($filename);
 
 						$sql = 'DELETE FROM ' . $this->images_table . ' WHERE image_id = ' . (int) $image_id;
 						$this->db->sql_query($sql);
 
-						$sql = 'UPDATE ' . $this->forums_table . ' SET image_id = 0 WHERE image_id = ' . (int) $image_id;
+						$sql = 'DELETE FROM ' . $this->forums_table . ' WHERE image_id = ' . (int) $image_id;
 						$this->db->sql_query($sql);
 
 						$this->cache->destroy('sql', $this->images_table);
@@ -477,11 +494,7 @@ class acp_controller
 
 			if (!$result)
 			{
-				$file_path = $this->phpbb_root_path . 'images/headermanager/' . $upload_result['filename'];
-				if ($this->filesystem->exists($file_path))
-				{
-					$this->filesystem->remove($file_path);
-				}
+				$this->remove_file($upload_result['filename']);
 
 				$this->db->sql_error($sql);
 			}
