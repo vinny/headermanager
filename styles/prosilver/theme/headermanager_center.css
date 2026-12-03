@@ -14,7 +14,7 @@
 .headerbar #site-description {
 	float: none !important;
 	text-align: center !important;
-	margin: 0 auto 10px !important;
+	margin: 0 auto 6px !important;
 	width: 100% !important;
 	display: flex !important;
 	flex-direction: column !important;
@@ -24,14 +24,22 @@
 
 .headerbar #site-description a.logo {
 	float: none !important;
-	display: var(--hm-display-logo, inline-block) !important;
-	margin: 0 auto 10px !important;
+	margin: 0 auto 4px !important;
+	padding: 0 !important;
+}
+
+.headerbar #site-description h1 {
+	margin: 0 0 2px !important;
+}
+
+.headerbar #site-description p {
+	margin: 0 !important;
 }
 
 .headerbar .search-header {
 	position: static !important;
 	float: none !important;
-	margin: 10px auto 0 !important;
+	margin: 6px auto 0 !important;
 	text-align: center !important;
 	display: var(--hm-display-search, inline-block) !important;
 }

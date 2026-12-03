@@ -1,0 +1,72 @@
+/**
+* Header & Logo Manager ACP Stylesheet
+*/
+
+.hm-logo-preview {
+	margin-top: 10px;
+}
+
+.hm-logo-preview-img {
+	max-height: 80px;
+	max-width: 300px;
+	margin-top: 5px;
+	border-radius: 4px;
+	border: 1px solid #cccccc;
+	padding: 3px;
+	background: #ffffff;
+}
+
+.hm-logo-delete-btn {
+	margin-top: 5px;
+	display: inline-block;
+}
+
+.hm-col-actions {
+	text-align: center;
+	width: 60px;
+}
+
+.hm-col-preview {
+	text-align: center;
+	width: 160px;
+}
+
+.hm-cell-center {
+	text-align: center;
+}
+
+.hm-cell-preview {
+	text-align: center;
+	vertical-align: middle;
+}
+
+.hm-cell-empty {
+	text-align: center;
+	color: #777777;
+}
+
+.hm-banner-preview-img {
+	max-height: 50px;
+	max-width: 150px;
+	border-radius: 4px;
+}
+
+.hm-forum-preview-img {
+	max-height: 40px;
+	max-width: 140px;
+	border-radius: 4px;
+}
+
+.hm-hidden {
+	display: none;
+}
+
+.hm-type-forum {
+	color: #2271b1;
+	font-weight: bold;
+}
+
+.hm-type-global {
+	color: #46b450;
+	font-weight: bold;
+}

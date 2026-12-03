@@ -1,0 +1,10 @@
+/**
+* Header & Logo Manager Background Banner Stylesheet
+*/
+
+.headerbar {
+	background-image: var(--hm-bg-url) !important;
+	background-repeat: no-repeat !important;
+	background-position: center center !important;
+	background-size: cover !important;
+}

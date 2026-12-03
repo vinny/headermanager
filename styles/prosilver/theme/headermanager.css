@@ -4,10 +4,6 @@
 
 .headerbar {
 	box-sizing: border-box;
-	background-image: var(--hm-bg-url, none) !important;
-	background-repeat: no-repeat !important;
-	background-position: center center !important;
-	background-size: cover !important;
 	min-height: var(--hm-height, auto) !important;
 	border-radius: var(--hm-border-radius, 0) !important;
 }
@@ -45,9 +41,10 @@
 	display: var(--hm-display-search, block) !important;
 }
 
-@media (width <= 700px) {
+@media (max-width: 700px) {
 	.headerbar #site-description a.logo,
 	.headerbar #site-description #logo {
+		background-image: var(--hm-mobile-logo-url, var(--hm-logo-url, none)) !important;
 		max-width: 85vw !important;
 		max-height: 55px !important;
 		width: var(--hm-mobile-logo-width, var(--hm-logo-width, 100%)) !important;
@@ -58,6 +55,6 @@
 
 	.headerbar #site-description a.logo .site_logo,
 	.headerbar #site-description #logo .site_logo {
-		display: var(--hm-mobile-logo-display, var(--hm-site-logo-display, var(--hm-display-logo, inline-block))) !important;
+		display: var(--hm-mobile-site-logo-display, var(--hm-mobile-logo-display, var(--hm-site-logo-display, var(--hm-display-logo, inline-block)))) !important;
 	}
 }

@@ -10,10 +10,23 @@ services:
             - '@dbal.conn'
             - '@request'
             - '@template'
-            - '@user'
-            - '%core.root_path%'
-            - '%core.php_ext%'
             - '%vinny.headermanager.tables.images%'
             - '%vinny.headermanager.tables.forums%'
         tags:
             - { name: event.listener }
+
+    vinny.headermanager.acp.controller:
+        class: vinny\headermanager\controller\acp_controller
+        arguments:
+            - '@cache.driver'
+            - '@config'
+            - '@dbal.conn'
+            - '@files.upload'
+            - '@filesystem'
+            - '@language'
+            - '@request'
+            - '@template'
+            - '@user'
+            - '%core.root_path%'
+            - '%vinny.headermanager.tables.images%'
+            - '%vinny.headermanager.tables.forums%'

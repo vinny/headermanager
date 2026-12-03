@@ -21,20 +21,15 @@ class main_listener implements EventSubscriberInterface
 	protected $db;
 	protected $request;
 	protected $template;
-	protected $user;
-	protected $phpbb_root_path;
-	protected $php_ext;
 	protected $images_table;
 	protected $forums_table;
+	protected $forum_id = 0;
 
 	public function __construct(
 		\phpbb\config\config $config,
 		\phpbb\db\driver\driver_interface $db,
 		\phpbb\request\request $request,
 		\phpbb\template\template $template,
-		\phpbb\user $user,
-		$phpbb_root_path,
-		$php_ext,
 		$images_table,
 		$forums_table
 	)
@@ -43,9 +38,6 @@ class main_listener implements EventSubscriberInterface
 		$this->db = $db;
 		$this->request = $request;
 		$this->template = $template;
-		$this->user = $user;
-		$this->phpbb_root_path = $phpbb_root_path;
-		$this->php_ext = $php_ext;
 		$this->images_table = $images_table;
 		$this->forums_table = $forums_table;
 	}
@@ -53,18 +45,39 @@ class main_listener implements EventSubscriberInterface
 	public static function getSubscribedEvents()
 	{
 		return [
-			'core.page_header' => 'on_page_header',
+			'core.posting_modify_row_data' => 'on_posting_modify_row_data',
+			'core.page_header'             => 'on_page_header',
 		];
 	}
 
-	public function on_page_header()
+	public function on_posting_modify_row_data($event)
+	{
+		if (!empty($event['post_data']['forum_id']))
+		{
+			$this->forum_id = (int) $event['post_data']['forum_id'];
+		}
+		else if (!empty($event['forum_id']))
+		{
+			$this->forum_id = (int) $event['forum_id'];
+		}
+	}
+
+	public function on_page_header($event)
 	{
 		if (empty($this->config['vinny_headermanager_enable']))
 		{
 			return;
 		}
 
-		$forum_id = (int) $this->request->variable('f', 0);
+		$forum_id = (!empty($event['item_id']) && (!isset($event['item']) || $event['item'] === 'forum')) ? (int) $event['item_id'] : 0;
+		if (!$forum_id && $this->forum_id > 0)
+		{
+			$forum_id = $this->forum_id;
+		}
+		if (!$forum_id)
+		{
+			$forum_id = (int) $this->request->variable('f', 0);
+		}
 		$header_image = '';
 
 		if ($forum_id > 0)
@@ -73,7 +86,7 @@ class main_listener implements EventSubscriberInterface
 				FROM ' . $this->forums_table . ' f
 				JOIN ' . $this->images_table . ' i ON (f.image_id = i.image_id)
 				WHERE f.forum_id = ' . (int) $forum_id;
-			$result = $this->db->sql_query($sql);
+			$result = $this->db->sql_query($sql, 3600);
 			$header_image = (string) $this->db->sql_fetchfield('image_filename');
 			$this->db->sql_freeresult($result);
 		}
@@ -81,7 +94,7 @@ class main_listener implements EventSubscriberInterface
 		if (empty($header_image))
 		{
 			$sql = 'SELECT image_filename FROM ' . $this->images_table . " WHERE image_type = 'global'";
-			$result = $this->db->sql_query($sql);
+			$result = $this->db->sql_query($sql, 3600);
 			$global_images = [];
 			while ($row = $this->db->sql_fetchrow($result))
 			{
@@ -97,7 +110,7 @@ class main_listener implements EventSubscriberInterface
 			{
 				// Fallback to any uploaded image if no global images exist
 				$sql = 'SELECT image_filename FROM ' . $this->images_table;
-				$result = $this->db->sql_query($sql);
+				$result = $this->db->sql_query($sql, 3600);
 				$all_images = [];
 				while ($row = $this->db->sql_fetchrow($result))
 				{
@@ -143,6 +156,7 @@ class main_listener implements EventSubscriberInterface
 			'S_HEADERMANAGER_SHOW_SITEDESC'		=> (bool) $this->config['vinny_headermanager_show_sitedesc'],
 			'S_HEADERMANAGER_SHOW_SEARCH'		=> (bool) $this->config['vinny_headermanager_show_search'],
 			'S_HEADERMANAGER_CENTER_ELEMENTS'	=> (bool) $this->config['vinny_headermanager_center_elements'],
+			'HEADERMANAGER_SEARCH_POSITION'		=> isset($this->config['vinny_headermanager_search_position']) ? (string) $this->config['vinny_headermanager_search_position'] : 'default',
 		]);
 	}
 }

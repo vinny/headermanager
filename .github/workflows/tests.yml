@@ -12,6 +12,9 @@ on:
       - master
       - dev/*
 
+permissions:
+  contents: read
+
 jobs:
   call-tests:
     name: Extension tests
@@ -23,16 +26,16 @@ jobs:
       RUN_FUNCTIONAL_TESTS: '0'
 
   frontend-lint:
-    name: Frontend CSS Lint
+    name: Frontend Lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
-      - name: Run CSS Linter
+      - name: Run Frontend Linters
         run: npm test
