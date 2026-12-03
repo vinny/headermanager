@@ -587,8 +587,8 @@ class acp_controller
 						if ($existing_forums[$forum_id] !== $img_id)
 						{
 							$sql = 'UPDATE ' . $this->forums_table . '
-								SET ' . $this->db->sql_build_array('UPDATE', ['image_id' => $img_id]) . '
-								WHERE forum_id = ' . $forum_id;
+								SET ' . $this->db->sql_build_array('UPDATE', ['image_id' => (int) $img_id]) . '
+								WHERE forum_id = ' . (int) $forum_id;
 							$this->db->sql_query($sql);
 						}
 					}
