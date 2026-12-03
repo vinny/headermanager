@@ -24,7 +24,6 @@
 
 .headerbar #site-description a.logo {
 	float: none !important;
-	display: var(--hm-display-logo, inline-block) !important;
 	margin: 0 auto 4px !important;
 	padding: 0 !important;
 }

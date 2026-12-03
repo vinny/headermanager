@@ -7,11 +7,6 @@
 	position: relative !important;
 }
 
-.headerbar #site-description a.logo,
-.headerbar #site-description #logo {
-	display: inline-block !important;
-}
-
 .headerbar #site-description a.logo::after,
 .headerbar #site-description #logo::after {
 	content: "" !important;

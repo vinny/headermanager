@@ -44,6 +44,7 @@
 @media (width <= 700px) {
 	.headerbar #site-description a.logo,
 	.headerbar #site-description #logo {
+		background-image: var(--hm-mobile-logo-url, var(--hm-logo-url, none)) !important;
 		max-width: 85vw !important;
 		max-height: 55px !important;
 		width: var(--hm-mobile-logo-width, var(--hm-logo-width, 100%)) !important;
@@ -54,6 +55,6 @@
 
 	.headerbar #site-description a.logo .site_logo,
 	.headerbar #site-description #logo .site_logo {
-		display: var(--hm-mobile-logo-display, var(--hm-site-logo-display, var(--hm-display-logo, inline-block))) !important;
+		display: var(--hm-mobile-site-logo-display, var(--hm-mobile-logo-display, var(--hm-site-logo-display, var(--hm-display-logo, inline-block)))) !important;
 	}
 }
