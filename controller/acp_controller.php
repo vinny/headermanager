@@ -122,6 +122,8 @@ class acp_controller
 	*/
 	protected function upload_image($form_field_name, $destination_dir, $prefix = '')
 	{
+		$this->language->add_lang('posting');
+
 		$full_destination = $this->phpbb_root_path . $destination_dir;
 		if (!$this->filesystem->exists($full_destination))
 		{
@@ -136,7 +138,7 @@ class acp_controller
 
 		if (!$file->move_file($destination_dir))
 		{
-			$file->set_error('FILE_MOVE_UNSUCCESSFUL');
+			$file->set_error('HM_ERROR_FILE_MOVE');
 		}
 
 		if (count($file->error))
@@ -168,7 +170,13 @@ class acp_controller
 			return;
 		}
 
-		$file_path = $this->phpbb_root_path . 'images/headermanager/' . $filename;
+		$safe_filename = basename($filename);
+		if ($safe_filename === '' || $safe_filename === '.' || $safe_filename === '..')
+		{
+			return;
+		}
+
+		$file_path = $this->phpbb_root_path . 'images/headermanager/' . $safe_filename;
 		if (!$this->filesystem->exists($file_path))
 		{
 			return;
@@ -342,24 +350,28 @@ class acp_controller
 			$this->config->set('vinny_headermanager_custom_logo_width', max(0, $this->request->variable('custom_logo_width', 0)));
 			$this->config->set('vinny_headermanager_custom_logo_height', max(0, $this->request->variable('custom_logo_height', 0)));
 
-			// Handle custom logo upload using phpbb/ads model
-			$upload_result = $this->upload_image('custom_logo_file', 'images/headermanager', 'logo_');
-			if ($upload_result['success'])
+			// Handle custom logo upload only when a file was submitted
+			$file_data = $this->request->file('custom_logo_file');
+			if (!empty($file_data['name']) || (isset($file_data['error']) && $file_data['error'] !== UPLOAD_ERR_NO_FILE))
 			{
-				$new_logo_filename = $upload_result['filename'];
-				$old_logo = (string) $this->config['vinny_headermanager_custom_logo_img'];
-
-				if (!empty($old_logo) && $old_logo !== $new_logo_filename)
+				$upload_result = $this->upload_image('custom_logo_file', 'images/headermanager', 'logo_');
+				if ($upload_result['success'])
 				{
-					$this->remove_file($old_logo);
-				}
+					$new_logo_filename = $upload_result['filename'];
+					$old_logo = (string) $this->config['vinny_headermanager_custom_logo_img'];
 
-				$this->config->set('vinny_headermanager_custom_logo_img', $new_logo_filename);
-			}
-			else if (!in_array($upload_result['error'], ['NO_FILE', 'NOT_UPLOADED', 'IMAGE_FILE_NOT_UPLOADED'], true))
-			{
-				$error_msg = $this->language->is_set($upload_result['error']) ? $this->language->lang($upload_result['error']) : $upload_result['error'];
-				trigger_error($error_msg . adm_back_link($this->u_action), E_USER_WARNING);
+					if (!empty($old_logo) && $old_logo !== $new_logo_filename)
+					{
+						$this->remove_file($old_logo);
+					}
+
+					$this->config->set('vinny_headermanager_custom_logo_img', $new_logo_filename);
+				}
+				else
+				{
+					$error_msg = $this->language->is_set($upload_result['error']) ? $this->language->lang($upload_result['error']) : $upload_result['error'];
+					trigger_error($error_msg . adm_back_link($this->u_action), E_USER_WARNING);
+				}
 			}
 
 			trigger_error($this->language->lang('HM_LOGO_SETTINGS_SAVED') . adm_back_link($this->u_action));
@@ -463,19 +475,18 @@ class acp_controller
 				$image_type = 'global';
 			}
 
+			$file_data = $this->request->file('image_file');
+			if (empty($file_data['name']) && (!isset($file_data['error']) || $file_data['error'] === UPLOAD_ERR_NO_FILE))
+			{
+				trigger_error($this->language->lang('HM_ERROR_NO_FILE') . adm_back_link($this->u_action), E_USER_WARNING);
+			}
+
 			// Handle banner upload using phpbb/ads model
 			$upload_result = $this->upload_image('image_file', 'images/headermanager');
 			if (!$upload_result['success'])
 			{
 				$error = $upload_result['error'];
-				if (in_array($error, ['NOT_UPLOADED', 'NO_FILE', 'IMAGE_FILE_NOT_UPLOADED'], true))
-				{
-					$error_msg = $this->language->lang('HM_ERROR_NO_FILE');
-				}
-				else
-				{
-					$error_msg = $this->language->is_set($error) ? $this->language->lang($error) : $error;
-				}
+				$error_msg = $this->language->is_set($error) ? $this->language->lang($error) : $error;
 
 				trigger_error($error_msg . adm_back_link($this->u_action), E_USER_WARNING);
 			}

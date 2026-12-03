@@ -41,7 +41,7 @@
 	display: var(--hm-display-search, block) !important;
 }
 
-@media (width <= 700px) {
+@media (max-width: 700px) {
 	.headerbar #site-description a.logo,
 	.headerbar #site-description #logo {
 		background-image: var(--hm-mobile-logo-url, var(--hm-logo-url, none)) !important;

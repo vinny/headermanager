@@ -96,6 +96,7 @@ $lang = array_merge($lang, [
 	'HM_IMAGE_DELETED_SUCCESS'			=> 'The header image has been deleted.',
 	'HM_IMAGE_DELETE_CONFIRM'			=> 'Are you sure you want to delete this header image?',
 	'HM_ERROR_NO_FILE'					=> 'Please select a valid image file to upload.',
+	'HM_ERROR_FILE_MOVE'				=> 'Unable to move the uploaded file to images/headermanager/.',
 
 	// Forum images
 	'HEADERMANAGER_FORUMS_EXPLAIN'		=> 'Assign specific header background images to individual forums, subforums, or categories.',

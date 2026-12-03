@@ -3,6 +3,7 @@
   "rules": {
     "selector-class-pattern": null,
     "no-descending-specificity": null,
-    "color-hex-length": "long"
+    "color-hex-length": "long",
+    "media-feature-range-notation": "prefix"
   }
 }

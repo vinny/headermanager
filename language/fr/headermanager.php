@@ -115,6 +115,7 @@ $lang = array_merge($lang, [
 	'HM_IMAGE_DELETED_SUCCESS'			=> 'L’image d’en-tête a été supprimée.',
 	'HM_IMAGE_DELETE_CONFIRM'			=> 'Voulez-vous vraiment supprimer cette image d’en-tête ?',
 	'HM_ERROR_NO_FILE'					=> 'Veuillez sélectionner un fichier image valide à téléverser.',
+	'HM_ERROR_FILE_MOVE'				=> 'Impossible de déplacer le fichier téléversé vers images/headermanager/.',
 
 	// Forum images
 	'HEADERMANAGER_FORUMS_EXPLAIN'		=> 'Attribuez des images d’arrière-plan d’en-tête à des forums, sous-forums ou catégories spécifiques.',

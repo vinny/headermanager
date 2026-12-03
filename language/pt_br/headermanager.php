@@ -96,6 +96,7 @@ $lang = array_merge($lang, [
 	'HM_IMAGE_DELETED_SUCCESS'			=> 'A imagem de cabeçalho foi excluída.',
 	'HM_IMAGE_DELETE_CONFIRM'			=> 'Tem certeza de que deseja excluir esta imagem de cabeçalho?',
 	'HM_ERROR_NO_FILE'					=> 'Selecione um arquivo de imagem válido para enviar.',
+	'HM_ERROR_FILE_MOVE'				=> 'Não foi possível mover o arquivo enviado para images/headermanager/.',
 
 	// Forum images
 	'HEADERMANAGER_FORUMS_EXPLAIN'		=> 'Atribua imagens de fundo específicas a fóruns, subfóruns ou categorias individuais.',
