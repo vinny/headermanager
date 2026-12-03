@@ -19,9 +19,6 @@ class main_listener_test extends TestCase
 	protected $db;
 	protected $request;
 	protected $template;
-	protected $user;
-	protected $phpbb_root_path = './';
-	protected $php_ext = 'php';
 	protected $images_table = 'phpbb_headermanager_images';
 	protected $forums_table = 'phpbb_headermanager_forums';
 
@@ -33,12 +30,13 @@ class main_listener_test extends TestCase
 		$this->db = $this->createMock(\phpbb\db\driver\driver_interface::class);
 		$this->request = $this->createMock(\phpbb\request\request::class);
 		$this->template = $this->createMock(\phpbb\template\template::class);
-		$this->user = $this->createMock(\phpbb\user::class);
 	}
 
 	public function test_get_subscribed_events()
 	{
 		$events = main_listener::getSubscribedEvents();
+		$this->assertArrayHasKey('core.posting_modify_row_data', $events);
+		$this->assertEquals('on_posting_modify_row_data', $events['core.posting_modify_row_data']);
 		$this->assertArrayHasKey('core.page_header', $events);
 		$this->assertEquals('on_page_header', $events['core.page_header']);
 	}
@@ -53,13 +51,10 @@ class main_listener_test extends TestCase
 			$this->db,
 			$this->request,
 			$this->template,
-			$this->user,
-			$this->phpbb_root_path,
-			$this->php_ext,
 			$this->images_table,
 			$this->forums_table
 		);
 
-		$listener->on_page_header();
+		$listener->on_page_header(new \phpbb\event\data([]));
 	}
 }

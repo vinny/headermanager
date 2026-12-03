@@ -1,4 +1,5 @@
 {% include 'overall_header.html' %}
+{% INCLUDECSS '@vinny_headermanager/acp_headermanager.css' %}
 
 <a id="maincontent"></a>
 
@@ -11,7 +12,7 @@
 			<tr>
 				<th>{{ lang('HM_FORUM_NAME') }}</th>
 				<th>{{ lang('HM_ASSIGNED_IMAGE') }}</th>
-				<th style="text-align: center; width: 160px;">{{ lang('HM_PREVIEW') }}</th>
+				<th class="hm-col-preview">{{ lang('HM_PREVIEW') }}</th>
 			</tr>
 		</thead>
 		<tbody>
@@ -28,13 +29,13 @@
 							{% endfor %}
 						</select>
 					</td>
-					<td style="text-align: center; vertical-align: middle;">
-						<img id="hm_preview_{{ forum.FORUM_ID }}" src="{{ forum.CURRENT_IMG_URL }}" alt="" style="max-height: 40px; max-width: 140px; border-radius: 4px; {% if not forum.CURRENT_IMG_URL %}display: none;{% endif %}" />
+					<td class="hm-cell-preview">
+						<img id="hm_preview_{{ forum.FORUM_ID }}" src="{{ forum.CURRENT_IMG_URL }}" alt="" class="hm-forum-preview-img{% if not forum.CURRENT_IMG_URL %} hm-hidden{% endif %}" />
 					</td>
 				</tr>
 			{% else %}
 				<tr>
-					<td colspan="3" style="text-align: center; color: #777;">
+					<td colspan="3" class="hm-cell-empty">
 						{{ lang('NO_FORUMS') }}
 					</td>
 				</tr>
@@ -48,27 +49,6 @@
 	</fieldset>
 </form>
 
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-	var selects = document.querySelectorAll('.hm-forum-select');
-	selects.forEach(function(select) {
-		select.addEventListener('change', function() {
-			var previewId = this.getAttribute('data-preview-id');
-			var img = document.getElementById(previewId);
-			if (img) {
-				var selectedOption = this.options[this.selectedIndex];
-				var url = selectedOption ? selectedOption.getAttribute('data-url') : '';
-				if (url) {
-					img.src = url;
-					img.style.display = 'inline-block';
-				} else {
-					img.src = '';
-					img.style.display = 'none';
-				}
-			}
-		});
-	});
-});
-</script>
+{% INCLUDEJS '@vinny_headermanager/acp_headermanager.js' %}
 
 {% include 'overall_footer.html' %}

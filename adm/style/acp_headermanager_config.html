@@ -82,6 +82,18 @@
 				<label><input type="radio" class="radio" name="center_elements" value="0"{% if not S_HM_CENTER_ELEMENTS %} id="center_elements" checked="checked"{% endif %} /> {{ lang('NO') }}</label>
 			</dd>
 		</dl>
+
+		<dl>
+			<dt><label for="search_position">{{ lang('HM_SEARCH_POSITION') }}{{ lang('COLON') }}</label><br /><span>{{ lang('HM_SEARCH_POSITION_EXPLAIN') }}</span></dt>
+			<dd>
+				<select id="search_position" name="search_position">
+					<option value="default"{% if HM_SEARCH_POSITION == 'default' %} selected="selected"{% endif %}>{{ lang('HM_SEARCH_POS_DEFAULT') }}</option>
+					<option value="left"{% if HM_SEARCH_POSITION == 'left' %} selected="selected"{% endif %}>{{ lang('HM_SEARCH_POS_LEFT') }}</option>
+					<option value="center"{% if HM_SEARCH_POSITION == 'center' %} selected="selected"{% endif %}>{{ lang('HM_SEARCH_POS_CENTER') }}</option>
+					<option value="right"{% if HM_SEARCH_POSITION == 'right' %} selected="selected"{% endif %}>{{ lang('HM_SEARCH_POS_RIGHT') }}</option>
+				</select>
+			</dd>
+		</dl>
 	</fieldset>
 
 	<fieldset class="quick">

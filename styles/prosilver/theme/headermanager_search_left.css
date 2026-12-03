@@ -1,0 +1,10 @@
+/**
+* Header & Logo Manager - Search Box Left Alignment Stylesheet
+*/
+
+.headerbar .search-header {
+	float: left !important;
+	align-self: flex-start !important;
+	margin-left: 5px !important;
+	margin-right: auto !important;
+}

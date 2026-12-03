@@ -1,0 +1,12 @@
+/**
+* Header & Logo Manager - Search Box Center Alignment Stylesheet
+*/
+
+.headerbar .search-header {
+	float: none !important;
+	clear: both !important;
+	align-self: center !important;
+	width: fit-content !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}

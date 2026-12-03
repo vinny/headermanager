@@ -10,9 +10,6 @@ services:
             - '@dbal.conn'
             - '@request'
             - '@template'
-            - '@user'
-            - '%core.root_path%'
-            - '%core.php_ext%'
             - '%vinny.headermanager.tables.images%'
             - '%vinny.headermanager.tables.forums%'
         tags:

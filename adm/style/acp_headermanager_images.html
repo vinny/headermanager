@@ -1,4 +1,5 @@
 {% include 'overall_header.html' %}
+{% INCLUDECSS '@vinny_headermanager/acp_headermanager.css' %}
 
 <a id="maincontent"></a>
 
@@ -44,32 +45,32 @@
 			<th>{{ lang('HM_TITLE') }}</th>
 			<th>{{ lang('HM_TYPE') }}</th>
 			<th>{{ lang('HM_UPLOAD_DATE') }}</th>
-			<th style="text-align: center; width: 60px;">{{ lang('HM_DELETE') }}</th>
+			<th class="hm-col-actions">{{ lang('HM_DELETE') }}</th>
 		</tr>
 	</thead>
 	<tbody>
 		{% for image in images %}
 			<tr>
-				<td style="text-align: center; vertical-align: middle;">
-					<img src="{{ image.URL }}" alt="{{ image.TITLE }}" style="max-height: 50px; max-width: 150px; border-radius: 4px;" />
+				<td class="hm-cell-preview">
+					<img src="{{ image.URL }}" alt="{{ image.TITLE }}" class="hm-banner-preview-img" />
 				</td>
 				<td>{{ image.FILENAME }}</td>
 				<td>{{ image.TITLE|default('-') }}</td>
 				<td>
 					{% if image.TYPE == 'forum' %}
-						<span style="color: #2271b1; font-weight: bold;">{{ lang('HM_IMAGE_TYPE_FORUM') }}</span>
+						<span class="hm-type-forum">{{ lang('HM_IMAGE_TYPE_FORUM') }}</span>
 					{% else %}
-						<span style="color: #46b450; font-weight: bold;">{{ lang('HM_IMAGE_TYPE_GLOBAL') }}</span>
+						<span class="hm-type-global">{{ lang('HM_IMAGE_TYPE_GLOBAL') }}</span>
 					{% endif %}
 				</td>
 				<td>{{ image.DATE }}</td>
-				<td style="text-align: center;" class="actions">
+				<td class="actions hm-cell-center">
 					<a href="{{ image.U_DELETE }}" data-ajax="row_delete" title="{{ lang('HM_DELETE') }}">{{ ICON_DELETE }}</a>
 				</td>
 			</tr>
 		{% else %}
 			<tr>
-				<td colspan="6" style="text-align: center;">{{ lang('HM_NO_IMAGES_UPLOADED') }}</td>
+				<td colspan="6" class="hm-cell-center">{{ lang('HM_NO_IMAGES_UPLOADED') }}</td>
 			</tr>
 		{% endfor %}
 	</tbody>

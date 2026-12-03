@@ -1,0 +1,16 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# Exclude development, test, CI, documentation, and linter files from release exports (git archive / GitHub Releases)
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.github export-ignore
+/.stylelintrc.json export-ignore
+/eslint.config.mjs export-ignore
+/tests export-ignore
+/phpunit.xml.dist export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/composer.lock export-ignore
+/README.md export-ignore
+/CHANGELOG.md export-ignore

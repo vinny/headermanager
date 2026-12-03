@@ -45,6 +45,8 @@ class main_module
 
 		if (count($file->error))
 		{
+			$file->remove();
+
 			return [
 				'success' => false,
 				'error'   => $file->error[0],
@@ -59,7 +61,7 @@ class main_module
 
 	public function main($id, $mode)
 	{
-		global $config, $db, $request, $template, $user, $phpbb_container, $phpbb_root_path;
+		global $cache, $config, $db, $request, $template, $user, $phpbb_container, $phpbb_root_path;
 
 		$user->add_lang_ext('vinny/headermanager', 'headermanager');
 
@@ -90,7 +92,14 @@ class main_module
 					$config->set('vinny_headermanager_show_sitename', $request->variable('show_sitename', 0));
 					$config->set('vinny_headermanager_show_sitedesc', $request->variable('show_sitedesc', 0));
 					$config->set('vinny_headermanager_show_search', $request->variable('show_search', 0));
+					$search_position = $request->variable('search_position', 'default');
+					if (!in_array($search_position, ['default', 'left', 'center', 'right']))
+					{
+						$search_position = 'default';
+					}
+
 					$config->set('vinny_headermanager_center_elements', $request->variable('center_elements', 0));
+					$config->set('vinny_headermanager_search_position', $search_position);
 
 					trigger_error($user->lang('HM_SETTINGS_SAVED') . adm_back_link($this->u_action));
 				}
@@ -105,6 +114,7 @@ class main_module
 					'S_HM_SHOW_SITEDESC'	=> (bool) $config['vinny_headermanager_show_sitedesc'],
 					'S_HM_SHOW_SEARCH'		=> (bool) $config['vinny_headermanager_show_search'],
 					'S_HM_CENTER_ELEMENTS'	=> (bool) $config['vinny_headermanager_center_elements'],
+					'HM_SEARCH_POSITION'	=> isset($config['vinny_headermanager_search_position']) ? (string) $config['vinny_headermanager_search_position'] : 'default',
 					'U_ACTION'				=> $this->u_action,
 				]);
 			break;
@@ -242,6 +252,9 @@ class main_module
 
 								$sql = 'UPDATE ' . $forums_table . ' SET image_id = 0 WHERE image_id = ' . (int) $image_id;
 								$db->sql_query($sql);
+
+								$cache->destroy('sql', $images_table);
+								$cache->destroy('sql', $forums_table);
 							}
 
 							if ($request->is_ajax())
@@ -303,13 +316,29 @@ class main_module
 
 					$sql_ary = [
 						'image_filename' => $upload_result['filename'],
-						'image_title'    => $title,
+						'image_title'    => utf8_encode_ucr($title),
 						'image_type'     => $image_type,
 						'upload_time'    => time(),
 					];
 
 					$sql = 'INSERT INTO ' . $images_table . ' ' . $db->sql_build_array('INSERT', $sql_ary);
-					$db->sql_query($sql);
+					$db->sql_return_on_error(true);
+					$result = $db->sql_query($sql);
+					$db->sql_return_on_error(false);
+
+					if (!$result)
+					{
+						$filesystem = $phpbb_container->get('filesystem');
+						$file_path = $phpbb_root_path . 'images/headermanager/' . $upload_result['filename'];
+						if ($filesystem->exists($file_path))
+						{
+							$filesystem->remove($file_path);
+						}
+
+						$db->sql_error($sql);
+					}
+
+					$cache->destroy('sql', $images_table);
 
 					trigger_error($user->lang('HM_IMAGE_UPLOADED_SUCCESS') . adm_back_link($this->u_action));
 				}
@@ -352,47 +381,66 @@ class main_module
 
 					$forum_images = $request->variable('forum_image', [0 => 0]);
 
-					$existing_forum_ids = [];
-					$sql = 'SELECT forum_id FROM ' . $forums_table;
+					$existing_forums = [];
+					$sql = 'SELECT forum_id, image_id FROM ' . $forums_table;
 					$result = $db->sql_query($sql);
 					while ($row = $db->sql_fetchrow($result))
 					{
-						$existing_forum_ids[(int) $row['forum_id']] = true;
+						$existing_forums[(int) $row['forum_id']] = (int) $row['image_id'];
 					}
 					$db->sql_freeresult($result);
+
+					$insert_rows = [];
+					$delete_ids = [];
 
 					foreach ($forum_images as $forum_id => $img_id)
 					{
 						$forum_id = (int) $forum_id;
 						$img_id = (int) $img_id;
 
-						if ($forum_id > 0)
+						if ($forum_id <= 0)
 						{
-							if ($img_id > 0)
+							continue;
+						}
+
+						if ($img_id > 0)
+						{
+							if (isset($existing_forums[$forum_id]))
 							{
-								if (isset($existing_forum_ids[$forum_id]))
+								if ($existing_forums[$forum_id] !== $img_id)
 								{
 									$sql = 'UPDATE ' . $forums_table . '
-										SET ' . $db->sql_build_array('UPDATE', ['image_id' => (int) $img_id]) . '
-										WHERE forum_id = ' . (int) $forum_id;
+										SET ' . $db->sql_build_array('UPDATE', ['image_id' => $img_id]) . '
+										WHERE forum_id = ' . $forum_id;
+									$db->sql_query($sql);
 								}
-								else
-								{
-									$sql = 'INSERT INTO ' . $forums_table . ' ' . $db->sql_build_array('INSERT', [
-										'forum_id' => (int) $forum_id,
-										'image_id' => (int) $img_id,
-									]);
-								}
-
-								$db->sql_query($sql);
 							}
-							else if (isset($existing_forum_ids[$forum_id]))
+							else
 							{
-								$sql = 'DELETE FROM ' . $forums_table . ' WHERE forum_id = ' . (int) $forum_id;
-								$db->sql_query($sql);
+								$insert_rows[] = [
+									'forum_id' => $forum_id,
+									'image_id' => $img_id,
+								];
 							}
 						}
+						else if (isset($existing_forums[$forum_id]))
+						{
+							$delete_ids[] = $forum_id;
+						}
 					}
+
+					if (!empty($insert_rows))
+					{
+						$db->sql_multi_insert($forums_table, $insert_rows);
+					}
+
+					if (!empty($delete_ids))
+					{
+						$sql = 'DELETE FROM ' . $forums_table . ' WHERE ' . $db->sql_in_set('forum_id', $delete_ids);
+						$db->sql_query($sql);
+					}
+
+					$cache->destroy('sql', $forums_table);
 
 					trigger_error($user->lang('HM_FORUM_SAVED_SUCCESS') . adm_back_link($this->u_action));
 				}

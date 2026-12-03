@@ -20,7 +20,6 @@ if (empty($lang) || !is_array($lang))
 
 $lang = array_merge($lang, [
 	// General settings
-	'HEADERMANAGER_SETTINGS'			=> 'General settings',
 	'HEADERMANAGER_SETTINGS_EXPLAIN'	=> 'Configure general header settings, background banner sizing, element visibility, and alignment.',
 	'HM_GENERAL_SETTINGS'				=> 'General header settings',
 	'HM_ENABLE'							=> 'Enable Header Manager',
@@ -33,7 +32,6 @@ $lang = array_merge($lang, [
 	'HM_CLICKABLE_EXPLAIN'				=> 'Allows clicking anywhere on the header background to return to the board index.',
 
 	// Custom logo settings
-	'HEADERMANAGER_LOGO'				=> 'Custom logo settings',
 	'HEADERMANAGER_LOGO_EXPLAIN'		=> 'Upload and configure a custom logo to replace the default board logo.',
 	'HM_CUSTOM_LOGO_SETTINGS'			=> 'Custom logo configuration',
 	'HM_ENABLE_CUSTOM_LOGO'				=> 'Enable custom logo',
@@ -67,9 +65,14 @@ $lang = array_merge($lang, [
 	'HM_ALIGNMENT_SETTINGS'				=> 'Alignment settings',
 	'HM_CENTER_ELEMENTS'				=> 'Center header elements',
 	'HM_CENTER_ELEMENTS_EXPLAIN'		=> 'Center align all header elements (logo, site name, site description, and search box) both horizontally and vertically.',
+	'HM_SEARCH_POSITION'				=> 'Search box position',
+	'HM_SEARCH_POSITION_EXPLAIN'		=> 'Set the horizontal alignment of the header search box within the banner.',
+	'HM_SEARCH_POS_DEFAULT'				=> 'Default',
+	'HM_SEARCH_POS_LEFT'				=> 'Left',
+	'HM_SEARCH_POS_CENTER'				=> 'Center',
+	'HM_SEARCH_POS_RIGHT'				=> 'Right',
 
 	// Header background banners
-	'HEADERMANAGER_IMAGES'				=> 'Header background banners',
 	'HEADERMANAGER_IMAGES_EXPLAIN'		=> 'Upload and manage background header images stored in images/headermanager/.',
 	'HM_UPLOAD_IMAGE'					=> 'Upload new image',
 	'HM_UPLOAD_IMAGE_EXPLAIN'			=> 'Select an image file (PNG, JPG, JPEG, GIF, WEBP) from your device.',
@@ -95,7 +98,6 @@ $lang = array_merge($lang, [
 	'HM_ERROR_NO_FILE'					=> 'Please select a valid image file to upload.',
 
 	// Forum images
-	'HEADERMANAGER_FORUMS'				=> 'Forum specific header images',
 	'HEADERMANAGER_FORUMS_EXPLAIN'		=> 'Assign specific header background images to individual forums, subforums, or categories.',
 	'HM_FORUM_NAME'						=> 'Forum name',
 	'HM_ASSIGNED_IMAGE'					=> 'Assigned header image',

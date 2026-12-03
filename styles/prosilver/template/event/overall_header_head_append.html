@@ -1,10 +1,20 @@
 {% if S_HEADERMANAGER_ENABLED %}
 {% INCLUDECSS '@vinny_headermanager/headermanager.css' %}
+{% if HEADERMANAGER_BG_URL %}
+{% INCLUDECSS '@vinny_headermanager/headermanager_bg.css' %}
+{% endif %}
 {% if S_HEADERMANAGER_CENTER_ELEMENTS %}
 {% INCLUDECSS '@vinny_headermanager/headermanager_center.css' %}
 {% endif %}
 {% if S_HEADERMANAGER_CLICKABLE %}
 {% INCLUDECSS '@vinny_headermanager/headermanager_clickable.css' %}
+{% endif %}
+{% if HEADERMANAGER_SEARCH_POSITION == 'left' %}
+{% INCLUDECSS '@vinny_headermanager/headermanager_search_left.css' %}
+{% elseif HEADERMANAGER_SEARCH_POSITION == 'center' %}
+{% INCLUDECSS '@vinny_headermanager/headermanager_search_center.css' %}
+{% elseif HEADERMANAGER_SEARCH_POSITION == 'right' %}
+{% INCLUDECSS '@vinny_headermanager/headermanager_search_right.css' %}
 {% endif %}
 <style>
 :root {
