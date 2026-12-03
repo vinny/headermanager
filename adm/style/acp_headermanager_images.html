@@ -9,12 +9,12 @@
 <form id="acp_headermanager_upload" method="post" action="{{ U_ACTION }}" enctype="multipart/form-data">
 	<fieldset>
 		<legend>{{ lang('HM_UPLOAD_IMAGE') }}</legend>
-		
+
 		<dl>
 			<dt><label for="image_file">{{ lang('HM_UPLOAD_IMAGE') }}{{ lang('COLON') }}</label><br /><span>{{ lang('HM_UPLOAD_IMAGE_EXPLAIN') }}</span></dt>
 			<dd><input type="file" id="image_file" name="image_file" accept="image/png,image/jpeg,image/gif,image/webp" /></dd>
 		</dl>
-		
+
 		<dl>
 			<dt><label for="image_title">{{ lang('HM_IMAGE_TITLE') }}{{ lang('COLON') }}</label><br /><span>{{ lang('HM_IMAGE_TITLE_EXPLAIN') }}</span></dt>
 			<dd><input type="text" id="image_title" name="image_title" value="" maxlength="255" size="40" /></dd>
@@ -27,7 +27,7 @@
 				<label><input type="radio" class="radio" name="image_type" value="forum" /> {{ lang('HM_IMAGE_TYPE_FORUM') }}</label>
 			</dd>
 		</dl>
-		
+
 		<p class="quick">
 			<input class="button1" type="submit" id="upload" name="upload" value="{{ lang('HM_UPLOAD_IMAGE') }}" />
 			{{ S_FORM_TOKEN }}

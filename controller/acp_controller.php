@@ -156,6 +156,57 @@ class acp_controller
 	}
 
 	/**
+	* Encode a banner title with utf8_encode_ucr() while guaranteeing it fits within $max_length
+	* without splitting HTML entities or multibyte characters.
+	*
+	* @param string $title
+	* @param int    $max_length
+	* @return string
+	*/
+	protected function encode_title($title, $max_length = 255)
+	{
+		$encoded = utf8_encode_ucr($title);
+		if (utf8_strlen($encoded) <= $max_length)
+		{
+			return $encoded;
+		}
+
+		$tokens = preg_split('/(&(?:#\d+|#x[0-9a-f]+|[a-z]+);)/iu', $title, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+		$result = '';
+		$length = 0;
+
+		foreach ($tokens as $token)
+		{
+			if (strpos($token, '&') === 0 && substr($token, -1) === ';')
+			{
+				$token_len = utf8_strlen($token);
+				if ($length + $token_len > $max_length)
+				{
+					break;
+				}
+				$result .= $token;
+				$length += $token_len;
+				continue;
+			}
+
+			$chars = preg_split('//u', $token, -1, PREG_SPLIT_NO_EMPTY);
+			foreach ($chars as $char)
+			{
+				$encoded_char = utf8_encode_ucr($char);
+				$char_len = utf8_strlen($encoded_char);
+				if ($length + $char_len > $max_length)
+				{
+					break 2;
+				}
+				$result .= $encoded_char;
+				$length += $char_len;
+			}
+		}
+
+		return $result;
+	}
+
+	/**
 	* Display and process the General settings mode.
 	*
 	* @return void
@@ -184,7 +235,7 @@ class acp_controller
 			$this->config->set('vinny_headermanager_show_search', $this->request->variable('show_search', 0));
 
 			$search_position = $this->request->variable('search_position', 'default');
-			if (!in_array($search_position, ['default', 'left', 'center', 'right']))
+			if (!in_array($search_position, ['default', 'left', 'center', 'right'], true))
 			{
 				$search_position = 'default';
 			}
@@ -284,7 +335,7 @@ class acp_controller
 
 				$this->config->set('vinny_headermanager_custom_logo_img', $new_logo_filename);
 			}
-			else if (!in_array($upload_result['error'], ['NO_FILE', 'NOT_UPLOADED', 'IMAGE_FILE_NOT_UPLOADED']))
+			elseif (!in_array($upload_result['error'], ['NO_FILE', 'NOT_UPLOADED', 'IMAGE_FILE_NOT_UPLOADED'], true))
 			{
 				$error_msg = $this->language->is_set($upload_result['error']) ? $this->language->lang($upload_result['error']) : $upload_result['error'];
 				trigger_error($error_msg . adm_back_link($this->u_action), E_USER_WARNING);
@@ -390,7 +441,7 @@ class acp_controller
 
 			$title = $this->request->variable('image_title', '', true);
 			$image_type = $this->request->variable('image_type', 'global');
-			if (!in_array($image_type, ['global', 'forum']))
+			if (!in_array($image_type, ['global', 'forum'], true))
 			{
 				$image_type = 'global';
 			}
@@ -400,7 +451,7 @@ class acp_controller
 			if (!$upload_result['success'])
 			{
 				$error = $upload_result['error'];
-				if (in_array($error, ['NOT_UPLOADED', 'NO_FILE', 'IMAGE_FILE_NOT_UPLOADED']))
+				if (in_array($error, ['NOT_UPLOADED', 'NO_FILE', 'IMAGE_FILE_NOT_UPLOADED'], true))
 				{
 					$error_msg = $this->language->lang('HM_ERROR_NO_FILE');
 				}
@@ -414,7 +465,7 @@ class acp_controller
 
 			$sql_ary = [
 				'image_filename' => $upload_result['filename'],
-				'image_title'    => utf8_encode_ucr($title),
+				'image_title'    => $this->encode_title($title),
 				'image_type'     => $image_type,
 				'upload_time'    => time(),
 			];
@@ -525,7 +576,7 @@ class acp_controller
 						];
 					}
 				}
-				else if (isset($existing_forums[$forum_id]))
+				elseif (isset($existing_forums[$forum_id]))
 				{
 					$delete_ids[] = $forum_id;
 				}
